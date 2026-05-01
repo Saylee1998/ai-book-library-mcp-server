@@ -1,0 +1,6 @@
+<configuration>
+
+    <!-- Disable console logging completely -->
+    <root level="OFF"/>
+
+</configuration>
