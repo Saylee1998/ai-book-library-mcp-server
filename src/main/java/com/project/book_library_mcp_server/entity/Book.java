@@ -1,9 +1,9 @@
 package com.project.book_library_mcp_server.entity;
 
 import jakarta.persistence.*;
-import jakarta.validation.constraints.Max;
-import jakarta.validation.constraints.Min;
-import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.*;
+
+import java.math.BigDecimal;
 
 @Entity
 @Table(name = "books")
@@ -33,9 +33,12 @@ public class Book {
     @Column(nullable = false)
     private String genre;
 
-    @NotBlank
-    @Column(unique = true, nullable = false)
-    private String isbn;
+
+
+    @NotNull(message = "Price is required")
+    @Positive(message = "Price must be positive")
+    @Column(nullable = false, precision = 10, scale = 2)
+    private BigDecimal price;
 
     public Book(){}
 
@@ -45,14 +48,15 @@ public class Book {
         return id;
     }
 
-    public Book(String bookName,  String author, int publicationYear, String genre, String isbn) {
+    public Book(String bookName,  String author, int publicationYear, String genre,BigDecimal price) {
 
         this.bookName = bookName;
 
         this.author = author;
         this.publicationYear = publicationYear;
         this.genre = genre;
-        this.isbn = isbn;
+
+        this.price = price;
     }
 
     public void setId(Long id) {
@@ -61,6 +65,14 @@ public class Book {
 
     public String getBookName() {
         return bookName;
+    }
+
+    public BigDecimal getPrice() {
+        return price;
+    }
+
+    public void setPrice(BigDecimal price) {
+        this.price = price;
     }
 
     public void setBookName(String bookName) {
@@ -92,11 +104,5 @@ public class Book {
         this.genre = genre;
     }
 
-    public String getIsbn() {
-        return isbn;
-    }
 
-    public void setIsbn(String isbn) {
-        this.isbn = isbn;
-    }
 }

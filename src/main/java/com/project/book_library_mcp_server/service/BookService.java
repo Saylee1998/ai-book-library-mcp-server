@@ -6,6 +6,7 @@ import com.project.book_library_mcp_server.repository.BookRepository;
 
 import org.springframework.stereotype.Service;
 
+import java.math.BigDecimal;
 import java.util.List;
 
 @Service
@@ -19,8 +20,8 @@ public class BookService {
     private final BookRepository bookRepository;
 
     public Book addBook(String bookName, String author, int publicationYear,
-                        String genre,String isbn){
-        Book book = new Book(bookName, author, publicationYear, genre, isbn);
+                        String genre, BigDecimal price){
+        Book book = new Book(bookName, author, publicationYear, genre,price);
         return bookRepository.save(book);
     }
 
@@ -54,6 +55,31 @@ public class BookService {
         bookRepository.delete(book);
 
         return "Deleted book: " + book.getBookName();
+    }
+
+    public Book updateBook(Long id, String bookName, String author, int publicationYear, String genre,  BigDecimal price) {
+        Book existingBook = getBookById(id);
+
+        existingBook.setBookName(bookName);
+        existingBook.setAuthor(author);
+        existingBook.setPublicationYear(publicationYear);
+        existingBook.setGenre(genre);
+
+        existingBook.setPrice(price);
+
+        return bookRepository.save(existingBook);
+    }
+
+    public List<Book> getBooksByMaxPrice(BigDecimal maxPrice) {
+        return bookRepository.findByPriceLessThanEqual(maxPrice);
+    }
+
+    public List<Book> getBooksByPriceRange(BigDecimal minPrice, BigDecimal maxPrice) {
+        return bookRepository.findByPriceBetween(minPrice, maxPrice);
+    }
+
+    public long getTotalBooksCount() {
+        return bookRepository.count();
     }
 
 }

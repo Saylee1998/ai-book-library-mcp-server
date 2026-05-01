@@ -5,6 +5,7 @@ import com.project.book_library_mcp_server.service.BookService;
 import org.springframework.ai.tool.annotation.Tool;
 import org.springframework.stereotype.Component;
 
+import java.math.BigDecimal;
 import java.util.List;
 
 @Component
@@ -17,9 +18,9 @@ public class BookTool {
 
     @Tool(name = "add_Book", description = "Add a new book to the library")
     public Book addBook(String bookName, String author, int publicationYear,
-                        String genre, String isbn){
+                        String genre, BigDecimal price){
 
-        return bookService.addBook(bookName,author,publicationYear,genre,isbn);
+        return bookService.addBook(bookName,author,publicationYear,genre,price);
     }
 
     @Tool(name = "get_all_Book", description = "Get all books from the library")
@@ -55,6 +56,21 @@ public class BookTool {
     @Tool(name = "delete_book", description = "Delete a book by id")
     public String deleteBook(Long id){
         return bookService.deleteBook(id);
+    }
+
+    @Tool(name = "update_book", description = "Update an existing book by id")
+    public Book updateBook(Long id, String bookName, String author, int publicationYear, String genre,  BigDecimal price) {
+        return bookService.updateBook(id, bookName, author, publicationYear, genre, price);
+    }
+
+    @Tool(name = "get_books_by_max_price", description = "Get books with price less than or equal to the given max price")
+    public List<Book> getBooksByMaxPrice(BigDecimal maxPrice) {
+        return bookService.getBooksByMaxPrice(maxPrice);
+    }
+
+    @Tool(name = "get_books_by_price_range", description = "Get books within a price range")
+    public List<Book> getBooksByPriceRange(BigDecimal minPrice, BigDecimal maxPrice) {
+        return bookService.getBooksByPriceRange(minPrice, maxPrice);
     }
 
 

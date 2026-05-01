@@ -4,6 +4,7 @@ import com.project.book_library_mcp_server.entity.Book;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 
+import java.math.BigDecimal;
 import java.util.List;
 import java.util.Optional;
 
@@ -19,7 +20,13 @@ public interface BookRepository extends JpaRepository<Book, Long> {
 
     List<Book> findByPublicationYear(Integer publicationYear);
 
-    Optional<Book> findByIsbn(String isbn);
+   // Optional<Book> findByIsbn(String isbn);
+
+    List<Book> findByPriceLessThanEqual(BigDecimal price);
+
+    List<Book> findByPriceBetween(BigDecimal minPrice, BigDecimal maxPrice);
+
+
 
 
 }
