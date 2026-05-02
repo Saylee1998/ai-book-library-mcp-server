@@ -120,14 +120,33 @@ AI retrieves and summarizes:
 
 ---
 
-##  Project Structure
-src/main/java/com/project/book_library_mcp_server
-├── config/           # Data initializer
-├── entity/           # Book entity
-├── repository/       # JPA repository
-├── service/          # Business logic
-├── tools/            # MCP tool layer
-└── Application.java
+
+### Project Structure
+```
+book-library-mcp-server
+├── src
+│   ├── main
+│   │   ├── java/com/project/book_library_mcp_server
+│   │   │   ├── config
+│   │   │   │   └── DataInitializer.java
+│   │   │   ├── entity
+│   │   │   │   └── Book.java
+│   │   │   ├── repository
+│   │   │   │   └── BookRepository.java
+│   │   │   ├── service
+│   │   │   │   └── BookService.java
+│   │   │   ├── tools
+│   │   │   │   └── BookTool.java
+│   │   │   └── Application.java
+│   │   └── resources
+│   │       └── application.properties
+├── screenshots
+├── target
+├── pom.xml
+├── mvnw
+├── mvnw.cmd
+└── README.md
+```
 
 ---
 
